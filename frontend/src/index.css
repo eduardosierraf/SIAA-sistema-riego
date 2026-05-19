@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    font-feature-settings: 'kern' 1, 'liga' 1;
+  }
+
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1;
+  }
+
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: #f5f3ff; }
+  ::-webkit-scrollbar-thumb { background: #c4bfff; border-radius: 9999px; }
+}
+
+@layer components {
+  .label {
+    @apply text-2xs font-semibold uppercase tracking-label text-ink3;
+  }
+
+  .card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 1px 4px rgba(99, 32, 238, 0.07), 0 1px 2px rgba(0,0,0,0.04);
+  }
+
+  .node-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 20px;
+    cursor: pointer;
+    outline: none;
+    box-shadow: 0 1px 4px rgba(99, 32, 238, 0.07), 0 1px 2px rgba(0,0,0,0.04);
+    transition: box-shadow 120ms ease, background 120ms ease, transform 120ms ease;
+  }
+  .node-card:hover {
+    box-shadow: 0 4px 16px rgba(99, 32, 238, 0.13), 0 2px 4px rgba(0,0,0,0.06);
+    transform: translateY(-1px);
+  }
+  .node-card:focus-visible {
+    box-shadow: 0 0 0 3px rgba(99, 32, 238, 0.2);
+  }
+
+  /* Status tints */
+  .tint-idle    { background: #f2faf4; }
+  .tint-caution { background: #fffbeb; }
+  .tint-warning { background: #fff7ed; }
+  .tint-danger  { background: #fef2f2; }
+
+  .node-card.tint-idle:hover    { background: #e6f7eb; }
+  .node-card.tint-caution:hover { background: #fef9c3; }
+  .node-card.tint-warning:hover { background: #ffedd5; }
+  .node-card.tint-danger:hover  { background: #fee2e2; }
+}
